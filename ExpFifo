@@ -1,0 +1,4 @@
+from Milk import Milk
+
+def checkForExpiration(self):
+    pass
