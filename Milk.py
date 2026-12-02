@@ -12,7 +12,7 @@ class Milk:
     _counter = count(1)
 
     def __init__(self, supplier, volume, temperature_f, pasteurized,
-                 product_type="whole", production_date=None):
+                 product_type="whole", production_date=None, date = datetime.now()):
         if volume <= 0:
             raise ValueError("Volume must be greater than zero.")
         if product_type not in SHELF_LIFE_DAYS:
@@ -24,10 +24,12 @@ class Milk:
         self.temperature_f = temperature_f
         self.pasteurized = pasteurized
         self.product_type = product_type
-        self.arrival_time = datetime.now()
+        self.arrival_time = date
         self.production_date = production_date or self.arrival_time
         self.expiration_date = self.production_date + timedelta(
             days=SHELF_LIFE_DAYS[product_type])
+
+
 
     def temperature_ok(self):
         return SAFE_MIN_F <= self.temperature_f <= SAFE_MAX_F
