@@ -1,0 +1,26 @@
+[
+  {
+    "supplier": "Dairy Farms Co.",
+    "volume": 50,
+    "temperature_f": 38,
+    "pasteurized": true,
+    "product_type": "whole",
+    "production_date": "2026-06-01"
+  },
+  {
+    "supplier": "Valley Milk Inc.",
+    "volume": 120,
+    "temperature_f": 35,
+    "pasteurized": true,
+    "product_type": "2%",
+    "production_date": "2026-06-02"
+  },
+  {
+    "supplier": "Local Organic",
+    "volume": 15,
+    "temperature_f": 42,
+    "pasteurized": false,
+    "product_type": "cream",
+    "production_date": "2026-05-28"
+  }
+]
