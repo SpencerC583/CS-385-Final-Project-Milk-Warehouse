@@ -9,7 +9,7 @@ milk2 = Milk("Spencer's Dairyland", 30, 45, True, "skim")
 milk3 = Milk("fuck you", 30, 45, True, "cream", date=datetime(2001, 9, 11, 8, 46, 0))
 
 print("MILK")
-for milk in (milk1, milk2):
+for milk in (milk1, milk2, milk3):
     print(milk)
     for warning in milk.warnings():
         print("  WARNING:", warning)
@@ -23,4 +23,17 @@ order.add_item(milk3, 1)
 print("\nORDER")
 print(order.packing_slip())
 
-print(milk3.arrival_time)
+order.advance()
+
+print("\nORDER, now packing")
+print(order.packing_slip())
+
+order.advance()
+
+print("\nORDER, now out for del")
+print(order.packing_slip())
+
+order.advance()
+
+print("\nORDER, now delivered")
+print(order.packing_slip())
