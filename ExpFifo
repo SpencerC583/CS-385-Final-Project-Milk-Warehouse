@@ -1,12 +1,12 @@
 from Milk import Milk
 from datetime import datetime, timedelta
 
-def orderByFifo(batches: list[Milk]) -> list[Milk]:
+def order_by_fifo(batches: list[Milk]) -> list[Milk]:
     return sorted(batches, key=lambda x: x.expiration_date)
 
 def display_inventory_by_fifo(batches: list[Milk], now=None):
     now = now or datetime.now()
-    for milk in orderByFifo(batches):
+    for milk in order_by_fifo(batches):
         flag = ""
         if milk.expiration_date <= now:
             flag = "<- This one miiiight be expired guys..."
@@ -18,7 +18,7 @@ def recommend_batches(batches, product_type, quantity, now=None):
     now = now or datetime.now()
     picks = []
     remaining = quantity
-    for milk in orderByFifo(batches):
+    for milk in order_by_fifo(batches):
         if milk.product_type != product_type:
             continue
         if milk.expiration_date <= now:
