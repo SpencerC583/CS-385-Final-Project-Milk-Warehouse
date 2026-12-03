@@ -6,13 +6,21 @@ class Milk_Shelf:
     def __init__(self, milk_bundle=[Milk]):
         self.shelf = milk_bundle
 
+    def upload_data(self, milk:Milk, passed_temp=True):
+        if(passed_temp):
+            print("Batch: " + milk.batch_id + " passed temperature check.")
+            #ooohhhhhh im taking this batches data and putting it in a data base
+        else:
+            print("Batch: " + milk.batch_id + " failed temperature check. Sending alert.")
+            #ooooohhhhh yeah, this is goin in the data base logs
+
     def check_shelf_temp(self):
         for milk in self.shelf:
             if isinstance(milk, Milk):
                 if milk.temperature_ok():
-                    print("Pass")
+                    self.upload_data(milk, True)
                 else:
-                    print("Warning: Temperature outside safe zone")
+                    self.upload_data(milk, False)
 
 milk1 = Milk("Giuseppe Farms", 50, 36, True, "whole")
 milk2 = Milk("Spencer's Dairyland", 30, 60, True, "skim")
