@@ -36,8 +36,14 @@ def recommend_batches_print(batches, product_type, quantity, now=None):
     for milk, gallons in picks:
         print(f"Take {gallons} gal from {milk.batch_id}")
 
-milk1 = Milk("Giuseppe Farms", 50, 36, True, "whole",production_date=datetime.now() - timedelta(days=13))
-milk2 = Milk("Spencer's Dairyland", 30, 60, True, "skim")
-milk_array = [milk1, milk2]
-display_inventory_by_fifo(milk_array)
-recommend_batches_print(milk_array, "whole", 40)
+if __name__ == "__main__":
+    milk1 = Milk("Giuseppe Farms", 50, 36, True, "whole",production_date=datetime.now() - timedelta(days=13))
+    milk2 = Milk("Spencer's Dairyland", 30, 60, True, "skim")
+    milk3 = Milk("Milk Mountain", 20, 40, True, "1%", production_date=datetime.now() - timedelta(days=15))
+    milk_array = [milk1, milk2, milk3]
+    display_inventory_by_fifo(milk_array)
+    recommend_batches_print(milk_array, "whole", 40)
+    try:
+        recommend_batches_print(milk_array, "1%", 40)
+    except ValueError as e:
+        print(e)
