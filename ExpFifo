@@ -1,4 +1,43 @@
 from Milk import Milk
+from datetime import datetime, timedelta
 
-def checkForExpiration(self):
-    pass
+def orderByFifo(batches: list[Milk]) -> list[Milk]:
+    return sorted(batches, key=lambda x: x.expiration_date)
+
+def display_inventory_by_fifo(batches: list[Milk], now=None):
+    now = now or datetime.now()
+    for milk in orderByFifo(batches):
+        flag = ""
+        if milk.expiration_date <= now:
+            flag = "<- This one miiiight be expired guys..."
+        elif milk.is_near_expiration(now):
+            flag = "<- Expires within 48 hours"
+        print(f"{milk} {flag}")
+
+def recommend_batches(batches, product_type, quantity, now=None):
+    now = now or datetime.now()
+    picks = []
+    remaining = quantity
+    for milk in orderByFifo(batches):
+        if milk.product_type != product_type:
+            continue
+        if milk.expiration_date <= now:
+            continue
+        take = min(milk.volume, remaining)
+        picks.append((milk, take))
+        remaining -= take
+        if remaining == 0:
+            return picks
+    raise ValueError(f"Not enough {product_type} in stock "
+    f"({quantity - remaining} of {quantity} gal available).")
+
+def recommend_batches_print(batches, product_type, quantity, now=None):
+    picks = recommend_batches(batches, product_type, quantity, now)
+    for milk, gallons in picks:
+        print(f"Take {gallons} gal from {milk.batch_id}")
+
+milk1 = Milk("Giuseppe Farms", 50, 36, True, "whole",production_date=datetime.now() - timedelta(days=13))
+milk2 = Milk("Spencer's Dairyland", 30, 60, True, "skim")
+milk_array = [milk1, milk2]
+display_inventory_by_fifo(milk_array)
+recommend_batches_print(milk_array, "whole", 40)
