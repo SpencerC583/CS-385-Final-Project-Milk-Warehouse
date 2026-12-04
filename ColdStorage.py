@@ -39,18 +39,17 @@ class Milk_Shelf:
         if (self.number_of_alerts == 3):
             self.raise_alert()
 
-milk1 = Milk("Giuseppe Farms", 50, 36, True, "whole")
-milk2 = Milk("Spencer's Dairyland", 30, 60, True, "skim")
-milk3 = Milk("Spencer's Dairyland", 30, 36, True, "skim")
-milk4 = Milk("Spencer's Dairyland", 30, 60, True, "skim")
-milk_array = [milk1, milk2, milk3, milk4]
-shelf1 = Milk_Shelf(milk_array)
-shelf1.check_shelf_temp()
-print(shelf1.number_of_alerts)
-shelf1.check_shelf_temp()
-print(shelf1.number_of_alerts)
-shelf1.check_shelf_temp()
-print(shelf1.number_of_alerts)
-#Handling the checks every 5 minutes
-#threading.Event().wait(300)    This waits for 5 minutes
-#shelf1.check_shelf_temp()     do this for each shelf then loop these last 2 lines
+if __name__ == "__main__":
+    milk1 = Milk("Giuseppe Farms", 50, 36, True, "whole")
+    milk2 = Milk("Spencer's Dairyland", 30, 60, True, "skim")
+    milk3 = Milk("Spencer's Dairyland", 30, 36, True, "skim")
+    milk4 = Milk("Spencer's Dairyland", 30, 60, True, "skim")
+    milk_array = [milk1, milk2, milk3, milk4]
+    shelf1 = Milk_Shelf(milk_array)
+    shelf1.check_shelf_temp()
+    shelf1.check_shelf_temp()
+    shelf1.check_shelf_temp()
+    print(shelf1.number_of_alerts)
+    #Handling the checks every 5 minutes
+    #threading.Event().wait(300)    This waits for 5 minutes
+    #shelf1.check_shelf_temp()     do this for each shelf then loop these last 2 lines
